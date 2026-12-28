@@ -1,132 +1,185 @@
-Wazuh SIEM Configuration
+# Wazuh Agent Configuration
 
-Project: SOC Analyst Home Lab  
-Platform: Wazuh 5.0.0  
-Virtualization: Oracle VirtualBox
+This document explains how to configure the Wazuh Agent on a Linux endpoint and connect it to the Wazuh SIEM server.
 
-Wazuh Server
+The Wazuh server runs using the official OVA appliance, while the Linux machine acts as the monitored endpoint.
 
-The Wazuh OVA is deployed in VirtualBox. It includes Wazuh Manager, Wazuh Indexer, Wazuh Dashboard and a local Wazuh Agent.
+## 1. Configuration Overview
 
-Server IP is used by endpoints to connect with the Wazuh Manager.
-
-Find the server IP:
-
-```bash
-ip -4 addr
-```
-
-Access the dashboard:
+The main configuration file for the Wazuh Agent is:
 
 ```text
-https://YOUR_WAZUH_SERVER_IP
+/var/ossec/etc/ossec.conf
 ```
 
-Agent Deployment
+This file controls agent communication, log collection, and other monitoring settings.
 
-Wazuh agents are installed on endpoint machines to collect system logs and security events.
+## 2. Check Agent Configuration
 
-1. Linux Agent Deployment
+Open the Linux terminal.
 
-Open the Wazuh Dashboard.
-
-Go to:
-
-Agents management → Summary → Deploy new agent
-
-Select Linux and copy the enrollment token.
-
-For a supported Debian or Ubuntu endpoint, add the Wazuh repository:
+Use:
 
 ```bash
-sudo apt-get update
-sudo apt-get install -y gnupg apt-transport-https curl
-
-curl -fsS https://packages.wazuh.com/key/GPG-KEY-WAZUH | sudo gpg --no-default-keyring --keyring gnupg-ring:/usr/share/keyrings/wazuh.gpg --import
-
-sudo chmod 644 /usr/share/keyrings/wazuh.gpg
-
-echo "deb [signed-by=/usr/share/keyrings/wazuh.gpg] https://packages.wazuh.com/production/5.x/apt/ stable main" | sudo tee /etc/apt/sources.list.d/wazuh.list
-
-sudo apt-get update
+sudo nano /var/ossec/etc/ossec.conf
 ```
 
-Install the agent:
+Locate the `<client>` section.
+
+The server address must point to your Wazuh OVA appliance.
+
+Example:
+
+```xml
+<client>
+  <server>
+    <address>WAZUH_SERVER_IP</address>
+    <port>1514</port>
+    <protocol>tcp</protocol>
+  </server>
+  <config-profile>linux</config-profile>
+  <notify_time>10</notify_time>
+  <time-reconnect>60</time-reconnect>
+  <auto_restart>yes</auto_restart>
+</client>
+```
+
+Replace:
+
+```text
+WAZUH_SERVER_IP
+```
+
+with your actual Wazuh server IP address.
+
+**Important:** This is an example configuration. Preserve the other existing settings in your original configuration file. Do not replace the entire file with this snippet.
+
+## 3. Configure Log Collection
+
+Wazuh Agent can collect Linux system and authentication logs.
+
+For example, Ubuntu and Debian systems commonly store authentication logs in:
+
+```text
+/var/log/auth.log
+```
+
+An optional log collection configuration is:
+
+```xml
+<localfile>
+  <log_format>syslog</log_format>
+  <location>/var/log/auth.log</location>
+</localfile>
+```
+
+Add this section inside the existing `<ossec_config>` root element.
+
+Before adding it, check whether the same log collection entry already exists to avoid duplicates.
+
+Other Linux distributions may use different log file locations, such as `/var/log/secure`.
+
+## 4. Configure File Integrity Monitoring
+
+Wazuh includes File Integrity Monitoring (FIM), which can detect changes to monitored files and directories.
+
+Check the existing configuration for the `<syscheck>` section.
+
+Example:
+
+```xml
+<syscheck>
+  <disabled>no</disabled>
+  <frequency>43200</frequency>
+  <directories check_all="yes">/etc</directories>
+</syscheck>
+```
+
+This example enables monitoring of the `/etc` directory.
+
+Preserve existing settings and avoid adding duplicate directory entries.
+
+## 5. Save Configuration
+
+If you are using Nano:
+
+1. Press `CTRL + O` to save.
+2. Press Enter.
+3. Press `CTRL + X` to exit.
+
+## 6. Restart Wazuh Agent
+
+After making configuration changes, restart the agent:
 
 ```bash
-sudo WAZUH_ENROLLMENT_TOKEN='YOUR_TOKEN' WAZUH_AGENT_NAME='Linux-Endpoint' apt-get install -y wazuh-agent
-```
-
-Start the agent:
-
-```bash
-sudo systemctl daemon-reload
-sudo systemctl enable wazuh-agent
-sudo systemctl start wazuh-agent
-```
-
-Check agent status:
-
-```bash
-sudo grep ^status /var/ossec/var/run/wazuh-agentd.state
-```
-
-2. Windows Agent Deployment
-
-Open the Wazuh Dashboard.
-
-Go to:
-
-Agents management → Summary → Deploy new agent
-
-Select Windows and copy the enrollment token.
-
-Download the Wazuh Windows Agent MSI installer.
-
-Run PowerShell as Administrator and execute:
-
-```powershell
-Start-Process -FilePath ".\wazuh-agent-5.0.0.msi" -ArgumentList '/q WAZUH_ENROLLMENT_TOKEN="YOUR_TOKEN" WAZUH_AGENT_NAME="Windows-Endpoint"' -Wait
-```
-
-Start the Wazuh Agent service:
-
-```powershell
-Start-Service WazuhSvc
+sudo systemctl restart wazuh-agent
 ```
 
 Check the service:
 
-```powershell
-Get-Service WazuhSvc
+```bash
+sudo systemctl status wazuh-agent
 ```
 
-3. Agent Verification
+Expected result:
+
+```text
+Active: active (running)
+```
+
+## 7. Check Agent Logs
+
+To review agent activity:
+
+```bash
+sudo tail -f /var/ossec/logs/ossec.log
+```
+
+This helps identify configuration errors, connection problems, and agent communication issues.
+
+Press `CTRL + C` to stop following the log.
+
+## 8. Verify Configuration in Wazuh Dashboard
 
 Open the Wazuh Dashboard.
 
-Go to:
+Navigate to:
 
-Agents management → Summary
+**Agents → Agent Management**
 
-Check the following:
+Select your Linux endpoint.
 
-- Linux-Endpoint — Active
-- Windows-Endpoint — Active
+Verify:
 
-4. Configuration Files
+- Agent status is Active.
+- Agent information is displayed.
+- Security events are being received.
+- Log collection is working as expected.
 
-| Component | Configuration File |
-|---|---|
-| Wazuh Manager | /etc/wazuh-manager/wazuh-manager.conf |
-| Wazuh Agent | /var/ossec/etc/ossec.conf |
-| Wazuh Indexer | /etc/wazuh-indexer/opensearch.yml |
-| Wazuh Dashboard | /etc/wazuh-dashboard/opensearch_dashboards.yml |
+## 9. Configuration Summary
 
-5. Network Communication
+| Component                 | Configuration                     |
+| ------------------------- | --------------------------------- |
+| Agent Configuration       | ossec.conf                        |
+| Server Address            | Wazuh OVA IP                      |
+| Communication Port        | 1514                              |
+| Enrollment Port           | 1515, when using agent enrollment |
+| Log Collection            | Linux authentication logs         |
+| File Integrity Monitoring | /etc directory                    |
+| Agent Service             | wazuh-agent                       |
 
-Wazuh agents communicate with the Wazuh Manager through TCP port 1517.
+## 10. Configuration Checklist
 
-6. Final Result
+- [x] Wazuh server IP configured.
+- [x] Agent configuration reviewed.
+- [x] Log collection configured.
+- [x] File Integrity Monitoring reviewed.
+- [x] Agent restarted successfully.
+- [x] Agent logs checked.
+- [x] Dashboard connection verified.
 
-The Wazuh server provides centralized security monitoring. Linux and Windows agents send endpoint information to the Wazuh Manager, where security events can be monitored through the dashboard.
+## Conclusion
+
+The Linux endpoint is configured to communicate with the Wazuh SIEM server.
+
+The next stage is to perform controlled security testing, generate test events, and investigate the collected security alerts.
