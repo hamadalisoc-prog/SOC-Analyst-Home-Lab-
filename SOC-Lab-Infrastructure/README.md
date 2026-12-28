@@ -14,10 +14,16 @@ The infrastructure consists of the following systems:
 
 | Component | Operating System / Software | Purpose |
 |---|---|---|
-| Host Machine | Windows 11 | Physical host system |
+| Host Machine | Windows 10/11 | Physical host system |
 | Virtualization | Oracle VirtualBox | Runs virtual machines |
 | SIEM Server | Wazuh OVA | Security monitoring and log analysis |
 | Testing Machine | Kali Linux | Security testing and network activity |
+
+## Lab Architecture
+
+The following diagram represents the planned lab infrastructure:
+
+![SOC Lab Architecture](Lab Architecture.png)
 
 ## Infrastructure Components
 
@@ -84,6 +90,5 @@ This lab is developed for educational and cybersecurity training purposes only.
 All security testing and simulated activities should be performed within authorized lab environments.
 
 ## Author
-
+Hamad Ali
 SOC Analyst Home Lab Project
-
