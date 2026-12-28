@@ -65,11 +65,8 @@ See [agent-deployment.md](agent-deployment.md).
 
 See [configuration.md](configuration.md).
 
-<escape></escape> 9. Screenshots
 
-Screenshots will be added after practical implementation.
-
-<escape></escape> 10. Learning Outcomes
+<escape></escape> 9. Learning Outcomes
 
 - Understanding SIEM architecture.
 - Deploying a preconfigured SIEM environment.
@@ -77,9 +74,6 @@ Screenshots will be added after practical implementation.
 - Understanding security alerts.
 - Developing investigation skills.
 
-<escape></escape> 11. Project Status
-
-In Progress
 
 <escape></escape> Author
 
