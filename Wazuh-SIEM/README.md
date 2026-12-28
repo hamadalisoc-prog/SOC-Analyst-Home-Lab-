@@ -81,6 +81,6 @@ Hammad Ali
 
 BSIT Student | Aspiring SOC Analyst | Blue Team Learner
 
-<escape>#</escape> Disclaimer
+<escape></escape> Disclaimer
 
 All security testing is conducted in an authorized and controlled laboratory environment for educational purposes.
