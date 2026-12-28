@@ -19,12 +19,6 @@ The infrastructure consists of the following systems:
 | SIEM Server | Wazuh OVA | Security monitoring and log analysis |
 | Testing Machine | Kali Linux | Security testing and network activity |
 
-## Lab Architecture
-
-The following diagram represents the planned lab infrastructure:
-
-![SOC Lab Architecture](architecture.png)
-
 ## Infrastructure Components
 
 ### 1. Windows Host Machine
