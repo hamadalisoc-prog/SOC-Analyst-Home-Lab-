@@ -23,7 +23,7 @@ The infrastructure consists of the following systems:
 
 The following diagram represents the planned lab infrastructure:
 
-![SOC Lab Architecture] (Lab Architecture.png)
+![SOC Lab Architecture] (SOC-Lab-Infrastructure/Lab Architecture.png)
 
 ## Infrastructure Components
 
