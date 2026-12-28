@@ -109,9 +109,9 @@ Record the actual IP addresses assigned to your machines.
 
 | Machine                   | IP Address        |
 | ------------------------- | ----------------- |
-| Windows Host-Only Adapter | [Windows Host IP] |
-| Wazuh SIEM Server         | [Wazuh IP]        |
-| Kali Linux                | [Kali IP]         |
+| Windows Host-Only Adapter | 192.168.100.5     |
+| Wazuh SIEM Server         | 192.168.100.7     |
+| Kali Linux                | 192.168.100.8     |  
 
 These values must be updated after checking the actual network configuration.
 
