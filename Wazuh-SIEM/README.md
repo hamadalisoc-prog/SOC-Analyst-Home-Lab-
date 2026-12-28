@@ -1,6 +1,6 @@
 # Wazuh SIEM – SOC Home Lab
 
-<escape>#</escape> 1. Project Overview
+<escape></escape> 1. Project Overview
 
 This project demonstrates the deployment and practical use of Wazuh SIEM in a cybersecurity home lab.
 
@@ -8,7 +8,7 @@ Wazuh is an open-source security monitoring platform used to collect, analyze, a
 
 The main objective is to build a practical SOC monitoring environment and develop SOC Analyst L1 skills.
 
-<escape>#</escape> 2. Project Objectives
+<escape></escape> 2. Project Objectives
 
 - Deploy Wazuh using the official pre-built OVA.
 - Import and configure Wazuh in VirtualBox.
@@ -19,7 +19,7 @@ The main objective is to build a practical SOC monitoring environment and develo
 - Analyze security alerts.
 - Perform practical security investigations.
 
-<escape>#</escape> 3. Lab Environment
+<escape></escape> 3. Lab Environment
 
 | Component | Description |
 |---|---|
@@ -31,7 +31,7 @@ The main objective is to build a practical SOC monitoring environment and develo
 | Endpoint | Windows (planned) |
 | Dashboard | Web Browser |
 
-<escape>#</escape> 4. Wazuh Architecture
+<escape></escape> 4. Wazuh Architecture
 
 The Wazuh deployment contains three main central components:
 
@@ -41,7 +41,7 @@ The Wazuh deployment contains three main central components:
 
 Additional endpoints communicate with the Wazuh Manager through Wazuh Agents.
 
-<escape>#</escape> 5. Project Modules
+<escape></escape> 5. Project Modules
 
 - Wazuh OVA Deployment
 - VirtualBox Configuration
@@ -53,23 +53,23 @@ Additional endpoints communicate with the Wazuh Manager through Wazuh Agents.
 - Brute Force Detection
 - Alert Investigation
 
-<escape>#</escape> 6. Installation
+<escape></escape> 6. Installation
 
 See [installation.md](installation.md).
 
-<escape>#</escape> 7. Agent Deployment
+<escape></escape> 7. Agent Deployment
 
 See [agent-deployment.md](agent-deployment.md).
 
-<escape>#</escape> 8. Configuration
+<escape></escape> 8. Configuration
 
 See [configuration.md](configuration.md).
 
-<escape>#</escape> 9. Screenshots
+<escape></escape> 9. Screenshots
 
 Screenshots will be added after practical implementation.
 
-<escape>#</escape> 10. Learning Outcomes
+<escape></escape> 10. Learning Outcomes
 
 - Understanding SIEM architecture.
 - Deploying a preconfigured SIEM environment.
@@ -77,11 +77,11 @@ Screenshots will be added after practical implementation.
 - Understanding security alerts.
 - Developing investigation skills.
 
-<escape>#</escape> 11. Project Status
+<escape></escape> 11. Project Status
 
 In Progress
 
-<escape>#</escape> Author
+<escape></escape> Author
 
 Hammad Ali
 
