@@ -81,7 +81,7 @@ Details about virtual machine creation, resource allocation, and VM setup are do
 | Wazuh OVA | Imported and configured |
 | Kali Linux VM | Configured |
 | Virtual Network | To be documented and verified |
-| Architecture Diagram | Complete |
+| Architecture Diagram | Completed |
 
 ## Disclaimer
 
