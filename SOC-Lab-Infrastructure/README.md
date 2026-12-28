@@ -14,7 +14,7 @@ The infrastructure consists of the following systems:
 
 | Component | Operating System / Software | Purpose |
 |---|---|---|
-| Host Machine | Windows 10/11 | Physical host system |
+| Host Machine | Windows 11 | Physical host system |
 | Virtualization | Oracle VirtualBox | Runs virtual machines |
 | SIEM Server | Wazuh OVA | Security monitoring and log analysis |
 | Testing Machine | Kali Linux | Security testing and network activity |
@@ -81,7 +81,7 @@ Details about virtual machine creation, resource allocation, and VM setup are do
 | Wazuh OVA | Imported and configured |
 | Kali Linux VM | Configured |
 | Virtual Network | To be documented and verified |
-| Architecture Diagram | Pending |
+| Architecture Diagram | Complete |
 
 ## Disclaimer
 
