@@ -28,8 +28,8 @@ This repository documents my hands-on cybersecurity labs and practical investiga
 
 | No. | Project | Status |
 |---|---|---|
-| 01 | SOC Home Lab Infrastructure | Planned |
-| 02 | Wazuh Installation & Agent Deployment | Planned |
+| 01 | SOC Home Lab Infrastructure | Done |
+| 02 | Wazuh Installation & Agent Deployment | Done |
 | 03 | Log Analysis | Planned |
 | 04 | File Integrity Monitoring | Planned |
 | 05 | Brute Force Detection | Planned |
