@@ -30,6 +30,8 @@ The purpose of this activity is to understand Windows security events and identi
 | -------- | ------------------------------------------ |
 | 4624     | Successful account logon                   |
 | 4625     | Failed account logon                       |
+| 4634     | Account logoff                             |
+| 4648     | Logon using explicit credentials           |
 | 4672     | Special privileges assigned to a new logon |
 | 4720     | User account created                       |
 | 4726     | User account deleted                       |
